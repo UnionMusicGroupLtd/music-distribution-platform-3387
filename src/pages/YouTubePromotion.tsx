@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 
 const VIEW_PACKAGES = [
   { views: 1000, price: 6 },
@@ -52,6 +51,7 @@ const YouTubePromotion = () => {
         youtubeLink: form.youtubeLink,
         views: form.views,
         price: selectedPackage?.price || 0,
+        website: (document.getElementById('hp-website') as HTMLInputElement)?.value || '',
       });
       toast.success('Promotion request submitted successfully!', {
         description: `Opening PayPal to pay for your ${form.views.toLocaleString()} views package ($${selectedPackage?.price}). Note: once the promotion starts and is completed, the amount is non-refundable.`,
@@ -118,10 +118,11 @@ const YouTubePromotion = () => {
         <Card className="bg-slate-900/50 border-purple-500/20 p-6">
           <h2 className="text-xl font-semibold text-white mb-6">Order Your Promotion</h2>
           <form onSubmit={handleSubmit} className="space-y-5">
+            <input id="hp-website" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0 }} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-2">
-                <label className="text-sm text-purple-300">First Name *</label>
-                <input
+                <label htmlFor="yp-f1" className="text-sm text-purple-300">First Name *</label>
+                <input id="yp-f1"
                   type="text"
                   value={form.firstName}
                   onChange={(e) => setForm({ ...form, firstName: e.target.value })}
@@ -131,8 +132,8 @@ const YouTubePromotion = () => {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm text-purple-300">Last Name *</label>
-                <input
+                <label htmlFor="yp-f2" className="text-sm text-purple-300">Last Name *</label>
+                <input id="yp-f2"
                   type="text"
                   value={form.lastName}
                   onChange={(e) => setForm({ ...form, lastName: e.target.value })}
@@ -144,8 +145,8 @@ const YouTubePromotion = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm text-purple-300">Email *</label>
-              <input
+              <label htmlFor="yp-f3" className="text-sm text-purple-300">Email *</label>
+              <input id="yp-f3"
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -156,8 +157,8 @@ const YouTubePromotion = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm text-purple-300">YouTube Video Link *</label>
-              <input
+              <label htmlFor="yp-f4" className="text-sm text-purple-300">YouTube Video Link *</label>
+              <input id="yp-f4"
                 type="url"
                 value={form.youtubeLink}
                 onChange={(e) => setForm({ ...form, youtubeLink: e.target.value })}
@@ -168,8 +169,8 @@ const YouTubePromotion = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm text-purple-300">Views *</label>
-              <select
+              <label htmlFor="yp-f5" className="text-sm text-purple-300">Views *</label>
+              <select id="yp-f5"
                 value={form.views}
                 onChange={(e) => setForm({ ...form, views: parseInt(e.target.value) })}
                 className="w-full px-3 py-2 bg-slate-800 border border-purple-500/30 rounded-md text-white focus:outline-none focus:border-purple-500"
