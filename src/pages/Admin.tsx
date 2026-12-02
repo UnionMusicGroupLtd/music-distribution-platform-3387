@@ -259,18 +259,12 @@ const Admin = () => {
       const userMetadata = user.appMetadata || {};
       const isAdmin = userMetadata.role === 'admin' || user.email === 'info@unionmusicgroup.co.uk';
       
-      // Check if user has team-administrators group
-      const hasTeamAdmin = user.groups?.some((g: any) => g.key === 'team-administrators');
-      const hasCrossTeam = user.groups?.some((g: any) => g.key === 'cross-team-administrator');
-      
       console.log('Admin access check:', {
         isAdmin,
-        hasTeamAdmin,
-        hasCrossTeam,
         userMetadata: userMetadata
       });
       
-      if (!isAdmin && !hasTeamAdmin && !hasCrossTeam) {
+      if (!isAdmin) {
         console.warn('User does not have admin access');
         toast.error('You do not have permission to access this admin panel');
         navigate("/dashboard");
